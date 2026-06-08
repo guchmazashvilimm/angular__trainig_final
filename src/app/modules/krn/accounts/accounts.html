@@ -1,0 +1,31 @@
+<div class="krnicp-container">
+
+  <div class="accounts-section" *ngIf="!isCreatePage">
+
+    <div class="add_client">
+      <h3>ანგარიშები</h3>
+
+      <button (click)="addAccount()">
+        +
+      </button>
+    </div>
+
+    <table>
+      <tr *ngFor="let account of filteredAccounts; let i = index">
+        <td>{{ account.owner }}</td>
+        <td>{{ account.account }}</td>
+        <td>{{ account.balance }}</td>
+
+        <td>
+          <button (click)="removeAccount(i)">
+            <i class="fas fa-trash"></i>
+          </button>
+        </td>
+      </tr>
+    </table>
+
+  </div>
+
+  <router-outlet></router-outlet>
+
+</div>

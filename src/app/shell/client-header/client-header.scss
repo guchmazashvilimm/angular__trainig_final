@@ -1,0 +1,80 @@
+.client-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 30px;
+  width: 100%;
+}
+.search-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.08);
+  padding: 28px 30px;
+  width: 100%;
+}
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+.form-group {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.form-group label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.form-group input {
+  width: 100%;
+  min-height: 35px;
+  padding: 0 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+  background: #ffffff;
+}
+
+.search-btn {
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 5px;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+  place-items: center;
+}
+
+.btn {
+  display: grid;
+  margin-top: 10px;
+  justify-content: flex-end;
+
+}
+
+.btn .search-btn {
+  align-self: auto;
+  margin-top: 0;
+}
+
+.search-btn i {
+  font-size: 1.1rem;
+}

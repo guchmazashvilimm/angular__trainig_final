@@ -1,0 +1,32 @@
+<div class="client-header">
+  <div class="search-card">
+    <h2>კლიენტის ძიება</h2>
+
+    <form
+      [formGroup]="searchForm"
+      class="search-form"
+      (ngSubmit)="onSearch()"
+    >
+      <div class="form-group">
+        <label>სახელი</label>
+        <input type="text" formControlName="firstName" />
+      </div>
+
+      <div class="form-group">
+        <label>გვარი</label>
+        <input type="text" formControlName="lastName" />
+      </div>
+
+      <div class="form-group">
+        <label>კლიენტის უნიკალური</label>
+        <input type="text" formControlName="clientKey" />
+      </div>
+
+      <div class="btn">
+        <button class="search-btn" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

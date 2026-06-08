@@ -1,0 +1,71 @@
+<div class="krnicp-container">
+
+  <div class="krnicp-card" *ngIf="selectedCard">
+
+    <div class="krnicp-card-top">
+
+      <div class="krnicp-card-info">
+        <img [src]="selectedCard?.image" alt="Card image" class="krnicp-card-image" />
+
+        <div class="krnicp-card-text">
+          <h2 class="krnicp-card-title">{{ selectedCard?.title }}</h2>
+          <p class="krnicp-card-subtitle">{{ selectedCard?.clientKey }}</p>
+        </div>
+      </div>
+
+      <div class="krnicp-card-right">
+
+        <div class="krnicp-card-amount">
+          <div class="amount-label">ჯამი:</div>
+          <div class="amount-value">
+            {{ selectedCard?.amount }} {{ selectedCard?.currency }}
+          </div>
+        </div>
+
+        <div class="krnicp-card-plus">
+          <div class="plus-label">Plus:</div>
+          <div class="plus-value">
+            {{ selectedCard?.plus }}
+          </div>
+        </div>
+
+        <button class="krnicp-action-btn" (click)="onButtonClick()">
+          {{ selectedCard?.buttonText }}
+        </button>
+
+      </div>
+    </div>
+
+    <div class="krnicp-card-tabs">
+
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'home'"
+        (click)="navigateTo('home')"
+      >
+        მთავარი
+      </button>
+
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'accounts'"
+        (click)="navigateTo('accounts')"
+      >
+        ანგარიშები
+      </button>
+
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'operations'"
+        (click)="navigateTo('operations')"
+      >
+        ოპერაციები
+      </button>
+
+    </div>
+
+  </div>
+
+  <router-outlet></router-outlet>
+
+</div>

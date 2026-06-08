@@ -1,0 +1,25 @@
+<div class="krnicp-container">
+
+  <ng-container *ngIf="!isTransferPage">
+
+    <div class="accounts-section">
+      <div class="table-wrapper">
+
+        <div class="add_client">
+          <h3>ოპერაციები</h3>
+        </div>
+
+        <div class="cards-grid">
+          <div class="operation-card" (click)="goToTransfers()">
+            <span>გადარიცხვა</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </ng-container>
+
+  <router-outlet></router-outlet>
+
+</div>

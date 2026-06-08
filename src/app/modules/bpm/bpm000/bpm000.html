@@ -1,0 +1,35 @@
+<div class="client-section">
+
+  <app-client-header (search)="onSearch($event)"></app-client-header>
+
+  <div class="table-wrapper">
+
+    <div class="add_client">
+      <h3>კლიენტები</h3>
+
+      <button class="add-btn" type="button" routerLink="/bpm/bpm001">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>სახელი</th>
+          <th>გვარი</th>
+          <th>კლიენტის უნიკალური</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let client of clients" (click)="onRowClick(client)" class="clickable-row">
+          <td>{{ client.firstName }}</td>
+          <td>{{ client.lastName }}</td>
+          <td>{{ client.clientKey }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</div>

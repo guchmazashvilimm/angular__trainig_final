@@ -1,0 +1,102 @@
+<div class="register-container">
+  <div class="register-image"></div>
+
+  <div class="register-form">
+    <div class="form-wrapper">
+
+      <!-- LOGO -->
+      <div class="logo">
+        <img src="/assets/bog-lion.svg" class="logo" />
+        <img src="/assets/header-text.svg" class="logo-header" />
+      </div>
+
+      <!-- FORM -->
+      <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+        <!-- NAME -->
+        <div class="input-wrapper field">
+          <i class="fa-regular fa-address-card"></i>
+          <input type="text" placeholder="სახელი" formControlName="name" />
+
+          @if (name?.invalid && name?.dirty) {
+            <small class="error">
+              @if (name?.errors?.['required']) {
+                <span>სახელი აუცილებელია</span>
+              }
+              @if (name?.errors?.['minlength']) {
+                <span>მინიმუმ 2 სიმბოლო</span>
+              }
+              @if (name?.errors?.['maxlength']) {
+                <span>მაქსიმუმ 30 სიმბოლო</span>
+              }
+            </small>
+          }
+        </div>
+
+        <!-- USER -->
+        <div class="input-wrapper field">
+          <i class="fa-regular fa-user"></i>
+          <input type="text" placeholder="მომხმარებელი" formControlName="user" />
+
+          @if (user?.invalid && user?.dirty) {
+            <small class="error">
+              @if (user?.errors?.['required']) {
+                <span>მომხმარებელი აუცილებელია</span>
+              }
+              @if (user?.errors?.['minlength']) {
+                <span>მინიმუმ 2 სიმბოლო</span>
+              }
+            </small>
+          }
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="input-wrapper field">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" placeholder="პაროლი" formControlName="password" />
+
+          @if (password?.invalid && password?.dirty) {
+            <small class="error">
+              @if (password?.errors?.['required']) {
+                <span>პაროლი აუცილებელია</span>
+              }
+              @if (password?.errors?.['minlength']) {
+                <span>მინიმუმ 2 სიმბოლო</span>
+              }
+            </small>
+          }
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="input-wrapper field">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" placeholder="განმეორებითი პაროლი" formControlName="confirmPassword" />
+
+          @if (confirmPassword?.dirty || confirmPassword?.touched) {
+            <small class="error">
+              @if (confirmPassword?.errors?.['required']) {
+                <span>აუცილებელია</span>
+              }
+              @if (!confirmPassword?.errors && !confirmPasswordMatch()) {
+                <br/>
+                <span>პაროლები არ ემთხვევა</span>
+              }
+            </small>
+          }
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="actions">
+          <a routerLink="/auth/login">ავტორიზაცია</a>
+
+          <button type="submit">
+            <i class="fa-solid fa-user-plus"></i>
+            რეგისტრაცია
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>

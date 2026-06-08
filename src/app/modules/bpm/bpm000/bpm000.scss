@@ -1,0 +1,66 @@
+.client-section {
+    padding: 30px;
+    width: 100%;
+  .table-wrapper {
+    width: calc(100% - 60px);
+    margin: 0 30px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 14px;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.08);
+    padding: 20px;
+    overflow-x: auto;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    color: #0f172a;
+
+    thead {
+      background: #f8fafc;
+
+      th {
+        text-align: left;
+        padding: 12px 14px;
+        font-weight: 600;
+        color: #475569;
+        border-bottom: 1px solid #e5e7eb;
+      }
+    }
+
+    tbody {
+      tr {
+        transition: background 0.2s ease;
+        cursor: pointer;
+
+        &:hover {
+          background: rgba(37, 99, 235, 0.05);
+        }
+      }
+
+      td {
+        padding: 12px 14px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+    }
+  }
+}
+ .add_client{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 14px;
+        button,a  {
+        flex: 0 0 35px;
+        width: 35px;
+        height: 35px;
+        border: none;
+        border-radius: 5px;
+        background: #475569;
+        color: #ffffff;
+        cursor: pointer;
+        place-items: center;
+      }
+    }

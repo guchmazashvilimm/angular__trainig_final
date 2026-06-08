@@ -1,0 +1,70 @@
+<div class="auth-container">
+  <div class="auth-image"></div>
+
+  <div class="auth-form">
+
+    <div class="form-wrapper">
+
+      <div class="logo">
+        <img src="/assets/bog-lion.svg" class="logo" />
+        <img src="/assets/header-text.svg" class="logo-header" />
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+        <div class="input-wrapper field">
+          <i class="fa-regular fa-user"></i>
+          <input type="text" placeholder="მომხმარებელი" formControlName="user" />
+
+          @if (user?.invalid && user?.dirty) {
+            <small class="error">
+
+              @if (user?.errors?.['required']) {
+                <span>მომხმარებელი აუცილებელია</span>
+              }
+
+              @if (user?.errors?.['minlength']) {
+                <span>მინიმუმ 2 სიმბოლო</span>
+              }
+
+            </small>
+          }
+        </div>
+
+        <div class="input-wrapper field">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" placeholder="პაროლი" formControlName="password" />
+
+          @if (password?.invalid && password?.dirty) {
+            <small class="error">
+
+              @if (password?.errors?.['required']) {
+                <span>პაროლი აუცილებელია</span>
+              }
+
+              @if (password?.errors?.['minlength']) {
+                <span>მინიმუმ 2 სიმბოლო</span>
+              }
+
+            </small>
+          }
+        </div>
+
+        <div class="actions">
+          <a routerLink="/auth/register">რეგისტრაცია</a>
+
+          <button type="submit">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            შესვლა
+          </button>
+        </div>
+        @if (loginError) {
+          <div class="error-message">
+            <span>{{ loginError }}</span>
+          </div>
+        }
+      </form>
+
+    </div>
+  </div>
+</div>

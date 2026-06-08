@@ -1,0 +1,53 @@
+<div class="client-add">
+  <div class="add-card">
+    <h2>კლიენტის დამატება</h2>
+
+    <form class="search-form" (ngSubmit)="onSave()" [formGroup]="clientForm" novalidate>
+      <div class="form-group">
+        <label>სახელი</label>
+        <input type="text" formControlName="firstName" />
+        <small class="error" *ngIf="clientForm.get('firstName')?.invalid && clientForm.get('firstName')?.dirty">
+          <span *ngIf="clientForm.get('firstName')?.errors?.['required']">მომხმარებელი აუცილებელია</span>
+          <span *ngIf="clientForm.get('firstName')?.errors?.['minlength']">მინიმუმ 2 სიმბოლო</span>
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>გვარი</label>
+        <input type="text" formControlName="lastName" />
+        <small class="error" *ngIf="clientForm.get('lastName')?.invalid && clientForm.get('lastName')?.dirty">
+          <span *ngIf="clientForm.get('lastName')?.errors?.['required']">მომხმარებელი აუცილებელია</span>
+          <span *ngIf="clientForm.get('lastName')?.errors?.['minlength']">მინიმუმ 2 სიმბოლო</span>
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Plus ქულები</label>
+        <input type="number" formControlName="plus" />
+      </div>
+
+      <div class="save">
+        <button class="save-btn" type="submit">
+          <i class="fa-solid fa-floppy-disk"></i>
+        </button>
+      </div>
+    </form>
+    <div class="modal-backdrop" *ngIf="showSuccessModal">
+  <div class="modal">
+    <div class="modal-icon">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+
+    <h3>წარმატებით დაემატა</h3>
+
+    <p>კლიენტი წარმატებით შეიქმნა.</p>
+
+    <button
+      class="modal-btn"
+      (click)="goBackToClients()">
+      OK
+    </button>
+  </div>
+</div>
+  </div>
+</div>
